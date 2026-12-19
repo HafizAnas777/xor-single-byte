@@ -2,10 +2,69 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Single-Byte XOR Cipher</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Single-Byte XOR Cipher</h1>
-  <p>Project coming soon.</p>
+  <header>
+    <h1>Single-Byte XOR Cipher</h1>
+    <p>Information Security Project · Your Name · Roll No.</p>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#tool">Try it</a>
+      <a href="#limits">Limitations</a>
+      <a href="#attacks">Attacks</a>
+      <a href="#defense">Countermeasures</a>
+      <a href="#uses">Real-life uses</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="how">
+      <h2>How it works</h2>
+      <p>XOR compares two bits. The result is 1 when the bits are different and 0 when they are the same.</p>
+      <table>
+        <tr><th>A</th><th>B</th><th>A XOR B</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td></tr>
+      </table>
+      <p>In single-byte XOR, the key is one number from 0 to 255. Every character of the message is converted to its ASCII byte and XORed with that same key.</p>
+      <p><strong>Example:</strong> encrypt "A" with key 42.</p>
+      <pre>Plaintext  'A' = 01000001
+Key         42 = 00101010
+Ciphertext     = 01101011  ('k')</pre>
+      <p>Decryption is the same operation: XOR the ciphertext with the same key. Because (P XOR K) XOR K = P, the original comes back.</p>
+    </section>
+
+    <section id="tool">
+      <h2>Try it</h2>
+      <p>Coming in a later step.</p>
+    </section>
+
+    <section id="limits">
+      <h2>Limitations</h2>
+      <p>Coming in a later step.</p>
+    </section>
+
+    <section id="attacks">
+      <h2>Attacks</h2>
+      <p>Coming in a later step.</p>
+    </section>
+
+    <section id="defense">
+      <h2>Countermeasures</h2>
+      <p>Coming in a later step.</p>
+    </section>
+
+    <section id="uses">
+      <h2>Real-life uses</h2>
+      <p>Coming in a later step.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
