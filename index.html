@@ -17,6 +17,7 @@
       <a href="#attacks">Attacks</a>
       <a href="#defense">Countermeasures</a>
       <a href="#uses">Real-life uses</a>
+      <a href="#viva">Viva Q&amp;A</a>
     </nav>
   </header>
 
@@ -56,9 +57,15 @@ Ciphertext     = 01101011  ('k')</pre>
       <pre id="output"></pre>
     </section>
 
-    <section id="limits">
+      <section id="limits">
       <h2>Limitations</h2>
-      <p>Coming in a later step.</p>
+      <ul>
+        <li><strong>Tiny key space:</strong> there are only 256 possible keys, so a computer can try all of them instantly.</li>
+        <li><strong>Patterns survive:</strong> the same letter always becomes the same ciphertext byte, so letter frequencies in the message are still visible.</li>
+        <li><strong>Easy known-plaintext attack:</strong> if one plaintext character is known, the key is recovered immediately.</li>
+        <li><strong>No integrity check:</strong> an attacker can change bits in the ciphertext and the receiver will not notice.</li>
+        <li><strong>Shared secret needed:</strong> both sides must already know the same key, so key sharing is a problem.</li>
+      </ul>
     </section>
 
               <section id="attacks">
@@ -90,16 +97,60 @@ Ciphertext     = 01101011  ('k')</pre>
       </div>
       <pre id="kpResult"></pre>
     </section>
-    <section id="defense">
+       <section id="defense">
       <h2>Countermeasures</h2>
-      <p>Coming in a later step.</p>
+      <ul>
+        <li><strong>Use a longer key:</strong> repeating-key XOR makes brute force much harder, though it is still breakable.</li>
+        <li><strong>One-time pad:</strong> a truly random key as long as the message, used only once, gives perfect secrecy.</li>
+        <li><strong>Use a modern cipher:</strong> AES is designed to resist all the attacks shown above.</li>
+        <li><strong>Add a MAC:</strong> a message authentication code detects any tampering with the ciphertext.</li>
+        <li><strong>Never reuse a key</strong> across different messages.</li>
+      </ul>
     </section>
 
     <section id="uses">
-      <h2>Real-life uses</h2>
-      <p>Coming in a later step.</p>
+      <h2>Real-life applications</h2>
+      <ul>
+        <li><strong>Simple obfuscation:</strong> some software and malware hide text strings with XOR so basic scanners do not see them. This is hiding, not real security.</li>
+        <li><strong>Inside strong ciphers:</strong> XOR combines data with the keystream in stream ciphers like ChaCha20, and it is used in AES and in modes like CBC and CTR.</li>
+        <li><strong>One-time pad:</strong> XOR is the operation behind the only provably unbreakable cipher.</li>
+        <li><strong>Teaching:</strong> it is the simplest example of a symmetric cipher and of why weak keys fail.</li>
+      </ul>
     </section>
-  </main>
+      <section id="viva">
+      <h2>Viva Q&amp;A</h2>
+
+      <details>
+        <summary>1. What is the single-byte XOR cipher?</summary>
+        <p>It is a symmetric cipher where every byte of the message is XORed with the same one-byte key (0 to 255).</p>
+      </details>
+
+      <details>
+        <summary>2. Why does XORing twice with the same key give back the original?</summary>
+        <p>Because (P XOR K) XOR K = P. XORing with the same key a second time cancels the first XOR, so the same function encrypts and decrypts.</p>
+      </details>
+
+      <details>
+        <summary>3. How many keys are possible, and why is that a problem?</summary>
+        <p>Only 256. An attacker can try all of them almost instantly, so the cipher gives very little security.</p>
+      </details>
+
+      <details>
+        <summary>4. How does the known-plaintext attack work?</summary>
+        <p>Since C = P XOR K, we get K = P XOR C. If the attacker knows one plaintext character and its ciphertext byte, the key is recovered immediately.</p>
+      </details>
+
+      <details>
+        <summary>5. Can frequency analysis break it?</summary>
+        <p>Yes. The same letter always gives the same ciphertext byte, so the most common ciphertext byte is probably a space (ASCII 32). XOR that byte with 32 to get the key.</p>
+      </details>
+
+      <details>
+        <summary>6. Is XOR ever secure?</summary>
+        <p>Yes, as a one-time pad: the key must be truly random, as long as the message, kept secret and used only once. A single byte reused for the whole message breaks all of these rules.</p>
+      </details>
+    </section>
+</main>
 
   <script src="script.js"></script>
 </body>
