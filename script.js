@@ -98,3 +98,81 @@ document.getElementById('bruteBtn').addEventListener('click', () => {
     box.textContent = err.message;
   }
 });
+function toBinary(n) {
+  return n.toString(2).padStart(8, '0');
+}
+
+document.getElementById('kpSampleBtn').addEventListener('click', () => {
+  const bytes = new TextEncoder().encode('Meet me at the library at noon');
+  document.getElementById('kpCipher').value = toHex(xorBytes(bytes, 77));
+  document.getElementById('kpPlain').value = 'Meet';
+});
+
+document.getElementById('kpBtn').addEventListener('click', () => {
+  const box = document.getElementById('kpResult');
+  try {
+    const cipher = fromHex(document.getElementById('kpCipher').value);
+    const known = new TextEncoder().encode(document.getElementById('kpPlain').value);
+
+    if (known.length === 0) throw new Error('Enter the known plaintext.');
+    if (known.length > cipher.length) throw new Error('Known plaintext is longer than the ciphertext.');
+
+    // key = plaintext XOR ciphertext
+    const key = known[0] ^ cipher[0];
+
+    // check the key works for every known character
+    for (let i = 0; i < known.length; i++) {
+      if ((known[i] ^ key) !== cipher[i]) {
+        throw new Error('These do not match any single-byte key. Check your guess.');
+      }
+    }
+
+    const full = new TextDecoder().decode(xorBytes(cipher, key));
+    box.textContent =
+      "Plaintext  '" + String.fromCharCode(known[0]) + "' = " + toBinary(known[0]) + "\n" +
+      "Ciphertext byte = " + toBinary(cipher[0]) + "\n" +
+      "Key = P XOR C   = " + toBinary(key) + "  (" + key + ")\n\n" +
+      "Full decrypted message: " + full;
+  } catch (err) {
+    box.textContent = err.message;
+  }
+});
+function toBinary(n) {
+  return n.toString(2).padStart(8, '0');
+}
+
+document.getElementById('kpSampleBtn').addEventListener('click', () => {
+  const bytes = new TextEncoder().encode('Meet me at the library at noon');
+  document.getElementById('kpCipher').value = toHex(xorBytes(bytes, 77));
+  document.getElementById('kpPlain').value = 'Meet';
+});
+
+document.getElementById('kpBtn').addEventListener('click', () => {
+  const box = document.getElementById('kpResult');
+  try {
+    const cipher = fromHex(document.getElementById('kpCipher').value);
+    const known = new TextEncoder().encode(document.getElementById('kpPlain').value);
+
+    if (known.length === 0) throw new Error('Enter the known plaintext.');
+    if (known.length > cipher.length) throw new Error('Known plaintext is longer than the ciphertext.');
+
+    // key = plaintext XOR ciphertext
+    const key = known[0] ^ cipher[0];
+
+    // check the key works for every known character
+    for (let i = 0; i < known.length; i++) {
+      if ((known[i] ^ key) !== cipher[i]) {
+        throw new Error('These do not match any single-byte key. Check your guess.');
+      }
+    }
+
+    const full = new TextDecoder().decode(xorBytes(cipher, key));
+    box.textContent =
+      "Plaintext  '" + String.fromCharCode(known[0]) + "' = " + toBinary(known[0]) + "\n" +
+      "Ciphertext byte = " + toBinary(cipher[0]) + "\n" +
+      "Key = P XOR C   = " + toBinary(key) + "  (" + key + ")\n\n" +
+      "Full decrypted message: " + full;
+  } catch (err) {
+    box.textContent = err.message;
+  }
+});

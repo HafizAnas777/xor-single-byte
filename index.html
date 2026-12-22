@@ -61,7 +61,7 @@ Ciphertext     = 01101011  ('k')</pre>
       <p>Coming in a later step.</p>
     </section>
 
-          <section id="attacks">
+              <section id="attacks">
       <h2>Attacks</h2>
 
       <h3>1. Brute-force attack</h3>
@@ -74,6 +74,21 @@ Ciphertext     = 01101011  ('k')</pre>
         <button id="bruteBtn">Run brute force</button>
       </div>
       <div id="bfResult"></div>
+
+      <h3>2. Known-plaintext attack</h3>
+      <p>If the attacker knows even one plaintext character and its ciphertext byte, the key falls out immediately: key = plaintext XOR ciphertext. Here the attacker guesses that the message starts with "Meet".</p>
+
+      <label for="kpPlain">Known plaintext (start of the message)</label>
+      <input type="text" id="kpPlain" placeholder="e.g. Meet">
+
+      <label for="kpCipher">Ciphertext (hex)</label>
+      <textarea id="kpCipher" rows="2" placeholder="Paste hex ciphertext, or load the sample"></textarea>
+
+      <div>
+        <button id="kpSampleBtn">Load sample</button>
+        <button id="kpBtn">Recover key</button>
+      </div>
+      <pre id="kpResult"></pre>
     </section>
     <section id="defense">
       <h2>Countermeasures</h2>
