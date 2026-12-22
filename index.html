@@ -39,9 +39,21 @@ Ciphertext     = 01101011  ('k')</pre>
       <p>Decryption is the same operation: XOR the ciphertext with the same key. Because (P XOR K) XOR K = P, the original comes back.</p>
     </section>
 
-    <section id="tool">
+        <section id="tool">
       <h2>Try it</h2>
-      <p>Coming in a later step.</p>
+      <label for="message">Message (plaintext to encrypt, or hex to decrypt)</label>
+      <textarea id="message" rows="3" placeholder="Type your message here"></textarea>
+
+      <label for="key">Key (0 to 255)</label>
+      <input type="number" id="key" min="0" max="255" value="42">
+
+      <div>
+        <button id="encryptBtn">Encrypt</button>
+        <button id="decryptBtn">Decrypt</button>
+      </div>
+
+      <p><strong>Output:</strong></p>
+      <pre id="output"></pre>
     </section>
 
     <section id="limits">
@@ -49,11 +61,20 @@ Ciphertext     = 01101011  ('k')</pre>
       <p>Coming in a later step.</p>
     </section>
 
-    <section id="attacks">
+          <section id="attacks">
       <h2>Attacks</h2>
-      <p>Coming in a later step.</p>
-    </section>
 
+      <h3>1. Brute-force attack</h3>
+      <p>The key is a single byte, so there are only 256 possibilities. The attacker decrypts with every key from 0 to 255, scores each result by how much it looks like English text, and picks the best one. No key knowledge is needed.</p>
+
+      <label for="bfInput">Ciphertext (hex)</label>
+      <textarea id="bfInput" rows="3" placeholder="Paste hex ciphertext, or load the sample"></textarea>
+      <div>
+        <button id="sampleBtn">Load sample ciphertext</button>
+        <button id="bruteBtn">Run brute force</button>
+      </div>
+      <div id="bfResult"></div>
+    </section>
     <section id="defense">
       <h2>Countermeasures</h2>
       <p>Coming in a later step.</p>

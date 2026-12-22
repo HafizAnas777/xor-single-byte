@@ -6,3 +6,8 @@ h2 { border-bottom: 2px solid #0b3d91; padding-bottom: 4px; margin-top: 40px; }
 table { border-collapse: collapse; }
 th, td { border: 1px solid #999; padding: 6px 14px; text-align: center; }
 pre { background: #f2f4f7; padding: 12px; border-radius: 6px; overflow-x: auto; }
+label { display: block; font-weight: 600; margin-top: 12px; }
+textarea, input { width: 100%; padding: 8px; border: 1px solid #999; border-radius: 6px; font: inherit; box-sizing: border-box; }
+button { background: #0b3d91; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; margin: 10px 8px 0 0; font: inherit; cursor: pointer; }
+#bfResult { overflow-x: auto; margin-top: 12px; }
+h3 { margin-top: 24px; }
